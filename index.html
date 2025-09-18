@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking Jake</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="gameboy-container">
+        <!-- Top Screen -->
+        <div class="top-screen">
+            <div class="screen-border">
+                <div class="game-screen" id="topScreen">
+                    <div class="title-bar">
+                        <div class="utensil left">🥄</div>
+                        <div class="game-title">Cooking Jake!</div>
+                        <div class="utensil right">🍴</div>
+                    </div>
+                    
+                    <div class="main-content">
+                        <div class="character-section">
+                            <div class="character">
+                                <img src="jake.png" alt="Jake" class="jake-face" id="jakeImage">
+                            </div>
+                        </div>
+                        
+                        <div class="question-section" id="questionSection">
+                            <div class="question-text" id="questionText">
+                                Welcome to Cooking Jake! Ready to cook up a new voice?
+                            </div>
+                            <div class="choices" id="choices">
+                                <div class="choice selected" data-choice="0">Press A to Start!</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <div class="progress-text" id="progressText">Ingredients: 0/10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Screen -->
+        <div class="bottom-screen">
+            <div class="screen-border">
+                <div class="game-screen" id="bottomScreen">
+                    <div class="cooking-area">
+                        <div class="stove">
+                            <div id="p5-cooking-pot"></div>
+                            <div class="flame left-flame"></div>
+                            <div class="flame right-flame"></div>
+                        </div>
+                        
+                        <div class="ingredients-added" id="ingredientsAdded">
+                            <div class="ingredient-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="d-pad">
+                <div class="d-pad-center"></div>
+                <div class="d-pad-up">↑</div>
+                <div class="d-pad-down">↓</div>
+                <div class="d-pad-left">←</div>
+                <div class="d-pad-right">→</div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-a" id="btnA">A</button>
+                <button class="btn btn-b" id="btnB">B</button>
+                <button class="btn btn-x" id="btnX">X</button>
+                <button class="btn btn-y" id="btnY">Y</button>
+            </div>
+        </div>
+
+        <div class="bottom-controls">
+            <button class="control-btn" id="menuBtn">MENU</button>
+            <button class="control-btn" id="startBtn">START</button>
+            <button class="control-btn" id="selectBtn">SELECT</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="cooking-pot.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

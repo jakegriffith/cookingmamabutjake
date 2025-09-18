@@ -1,0 +1,506 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Gameboy Container */
+.gameboy-container {
+    width: 500px;
+    background: linear-gradient(145deg, #f0c0d0, #e8a8c8);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.3),
+        inset 0 -2px 4px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Screen styling */
+.top-screen, .bottom-screen {
+    margin-bottom: 15px;
+}
+
+.screen-border {
+    background: #2a2a2a;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 
+        inset 0 2px 4px rgba(0,0,0,0.5),
+        0 2px 4px rgba(255,255,255,0.2);
+}
+
+.game-screen {
+    background: #9bbc0f;
+    height: 220px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Top screen content */
+.title-bar {
+    background: linear-gradient(90deg, #ff6b35, #f7931e);
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    border-bottom: 2px solid #333;
+}
+
+.game-title {
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.utensil {
+    font-size: 16px;
+    filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));
+}
+
+.main-content {
+    display: flex;
+    height: 160px;
+    padding: 10px;
+}
+
+.character-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.character {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.jake-face {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 5px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+.question-section {
+    flex: 2;
+    padding: 10px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 8px;
+    border: 2px solid #333;
+    margin-left: 10px;
+    overflow-y: auto;
+    max-height: 140px;
+}
+
+.question-text {
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    font-weight: bold;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.choice {
+    background: #4a90e2;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    cursor: pointer;
+    border: 1px solid #333;
+    transition: all 0.2s;
+}
+
+.choice:hover {
+    background: #357abd;
+    transform: translateY(-1px);
+}
+
+.choice.selected {
+    background: #ff6b35;
+    box-shadow: 0 0 8px rgba(255,107,53,0.5);
+}
+
+/* Checkbox specific styles */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.checkbox-choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    font-size: 9px;
+    line-height: 1.2;
+    min-height: 24px;
+}
+
+.checkbox {
+    font-size: 12px;
+    flex-shrink: 0;
+    width: 14px;
+    text-align: center;
+}
+
+.choice-text {
+    flex: 1;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.checkbox-choice.checked {
+    background: #4caf50;
+    color: white;
+}
+
+.checkbox-choice.checked.selected {
+    background: #388e3c;
+}
+
+.continue-btn {
+    grid-column: 1 / -1;
+    background: #ff9800;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.continue-btn:hover {
+    background: #f57c00;
+}
+
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: #4a90e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 2px solid #333;
+}
+
+.progress-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b35, #f7931e);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 1;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Bottom screen - cooking area */
+.cooking-area {
+    height: 100%;
+    background: linear-gradient(180deg, #ffd700, #ffb347);
+    position: relative;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stove {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: #666;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 
+        inset 0 2px 4px rgba(0,0,0,0.3),
+        0 2px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#p5-cooking-pot {
+    position: relative;
+    z-index: 2;
+}
+
+#p5-cooking-pot canvas {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.flame {
+    position: absolute;
+    bottom: -5px;
+    width: 15px;
+    height: 10px;
+    background: radial-gradient(circle, #ff6b35, #ff4444);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.left-flame {
+    left: 20px;
+    animation: flicker 1.5s infinite alternate;
+}
+
+.right-flame {
+    right: 20px;
+    animation: flicker 1.8s infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.1) rotate(2deg); }
+}
+
+.ingredients-added {
+    flex: 1;
+    width: 100%;
+    background: rgba(255,255,255,0.8);
+    border-radius: 8px;
+    padding: 10px;
+    border: 2px solid #333;
+}
+
+.ingredient-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 10px;
+}
+
+.ingredient-item {
+    background: #4a90e2;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    border: 1px solid #333;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.d-pad {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.d-pad-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    background: #333;
+    border-radius: 4px;
+}
+
+.d-pad-up, .d-pad-down, .d-pad-left, .d-pad-right {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(145deg, #e8a8c8, #d090b8);
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.d-pad-up {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 8px 8px 4px 4px;
+}
+
+.d-pad-down {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 4px 4px 8px 8px;
+}
+
+.d-pad-left {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 8px 4px 4px 8px;
+}
+
+.d-pad-right {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 4px 8px 8px 4px;
+}
+
+.d-pad-up:active, .d-pad-down:active, .d-pad-left:active, .d-pad-right:active {
+    background: linear-gradient(145deg, #d090b8, #c080a8);
+    transform: translateX(-50%) translateY(1px);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 3px solid #333;
+    background: linear-gradient(145deg, #e8a8c8, #d090b8);
+    color: #333;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.1s;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    background: linear-gradient(145deg, #d090b8, #c080a8);
+    transform: translateY(1px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.btn-a {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.btn-b {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.btn-x {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.btn-y {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.bottom-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.control-btn {
+    background: linear-gradient(145deg, #e8a8c8, #d090b8);
+    border: 2px solid #333;
+    border-radius: 15px;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.control-btn:active {
+    background: linear-gradient(145deg, #d090b8, #c080a8);
+    transform: translateY(1px);
+}
+
+/* Animations */
+.pot-bubbling .pot-contents {
+    animation: bubble 1s infinite;
+}
+
+.pot-bubbling .steam {
+    opacity: 1;
+}
+
+@keyframes bubble {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .gameboy-container {
+        width: 350px;
+        padding: 15px;
+    }
+    
+    .game-screen {
+        height: 160px;
+    }
+    
+    .controls {
+        margin: 15px 0;
+    }
+    
+    .d-pad {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .btn {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+}
